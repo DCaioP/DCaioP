@@ -71,8 +71,8 @@ If the system doesn't expose it, I crack it open. If there's no interface, I wri
 | Project                                                               | What it is                                                           |
 | :-------------------------------------------------------------------- | :------------------------------------------------------------------- |
 | [`styles`](https://github.com/DCaioP/styles)                          | My visual setup — VSCode, Waybar liquid glass, GLSL and friends      |
-| [`aeon-keyboard/branding`](https://github.com/aeon-keyboard/branding) | The project's visual identity: logo, palette, typography             |
-| [`rama`](https://github.com/DCaioP/rama)                              | C++ · playing with structure and performance                         |
+| [`BrainX-Group/branding`](https://github.com/BrainX-Group/branding)   | The project's visual identity: logo, palette, typography             |
+| [`spacefetch`](https://github.com/DCaioP/spacefetch)                  | Animated truecolor celestial body beside your fastfetch, in Bun      |
 | `reveng-*`                                                            | Reverse engineering legacy systems — if it can be opened, I open it   |
 
 ---
