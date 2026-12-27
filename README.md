@@ -1,88 +1,79 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&duration=3200&pause=900&color=FF2E2E&center=true&vCenter=true&width=720&lines=Hi%2C+I'm+Caio+%F0%9F%91%91;Dev+%2F+Reverse+Engineer+%2F+Nerd;Workaholic;Infinite+Potential+%E2%9A%A1" alt="Caio" />
+<img src="./assets/header.svg" width="720" alt="Hi, I'm Caio. Dev, reverse engineer, nerd. Workaholic. Infinite potential." />
 
-<img src="./assets/deku-notes.gif" width="560" alt="always taking notes" />
-
-<br/>
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/deku-notes-dark.gif">
+  <img src="./assets/deku-notes.gif" width="580" alt="Deku taking notes, always" />
+</picture>
+</p>
 
 **"Build it. Break it. Rebuild it better."**
 
-<br/>
-
-[![Site](https://img.shields.io/badge/brainx.dev-0D1117?style=for-the-badge&logo=firefoxbrowser&logoColor=FF2E2E&labelColor=0D1117)](https://brainx.dev)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=FF2E2E&labelColor=0D1117)](https://linkedin.com/in/caio-pontes-783900206)
-[![Kromos](https://img.shields.io/badge/@Kromos--Group-0D1117?style=for-the-badge&logo=github&logoColor=FF2E2E&labelColor=0D1117)](https://github.com/Kromos-Group)
-![Location](https://img.shields.io/badge/Hortol%C3%A2ndia%20%C2%B7%20SP%20%C2%B7%20BR-0D1117?style=for-the-badge&logo=googlemaps&logoColor=FF2E2E&labelColor=0D1117)
+<a href="https://brainx.dev"><img src="./assets/badges/site.svg" height="36" alt="brainx.dev" /></a>
+<a href="https://linkedin.com/in/caio-pontes-783900206"><img src="./assets/badges/linkedin.svg" height="36" alt="LinkedIn" /></a>
+<a href="https://github.com/Kromos-Group"><img src="./assets/badges/kromos.svg" height="36" alt="Kromos Group on GitHub" /></a>
+<img src="./assets/badges/location.svg" height="36" alt="Hortolândia, SP, Brazil" />
 
 </div>
 
-## 📓 Notebook
+## <img src="./assets/icons/notebook.svg" width="30" height="30" align="absmiddle" alt="" /> Notebook
 
-```yaml
-name: Caio Pontes
-alias: DCaioP
-focus: ERP integration, Reverse engineering, Automation and internal tools
-```
+<p align="center">
+  <img src="./assets/notebook.svg" width="98%" alt="A notebook page being written. name: Caio Pontes. alias: DCaioP. focus: ERP integration, reverse engineering, automation, internal tools." />
+</p>
 
 Every day I work with **legacy Delphi**, **massive databases** and **things nobody ever documented** - and come out the other side with a script, an API or a report that solves real problems.
 If the system doesn't expose it, I crack it open. If there's no interface, I write one. I'm addicted to solving problems.
 
----
-
-## 🔥 Commits Stats
+## <img src="./assets/icons/fire.svg" width="30" height="30" align="absmiddle" alt="" /> Commits Stats
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/DCaioP/DCaioP/output/snake.svg" alt="snake" width="98%" />
+<img src="https://raw.githubusercontent.com/DCaioP/DCaioP/output/snake.svg" alt="A snake eating my contribution graph" width="98%" />
 
-<img src="https://raw.githubusercontent.com/DCaioP/DCaioP/output/activity.svg" alt="commit rhythm" width="98%" />
+<img src="https://raw.githubusercontent.com/DCaioP/DCaioP/output/activity.svg" alt="Commit rhythm over the last 60 days, with the current streak" width="98%" />
 
 </div>
 
----
-
-## ⚔️ Arsenal
+## <img src="./assets/icons/swords.svg" width="30" height="30" align="absmiddle" alt="" /> Arsenal
 
 <div align="center">
 
-![C++](https://img.shields.io/badge/C++-0D1117?style=flat-square&logo=cplusplus&logoColor=FF2E2E)
-![C#](https://img.shields.io/badge/C%23-0D1117?style=flat-square&logo=csharp&logoColor=FF2E2E)
-![Delphi](https://img.shields.io/badge/Delphi-0D1117?style=flat-square&logo=delphi&logoColor=FF2E2E)
-![Python](https://img.shields.io/badge/Python-0D1117?style=flat-square&logo=python&logoColor=FF2E2E)
-![TypeScript](https://img.shields.io/badge/TypeScript-0D1117?style=flat-square&logo=typescript&logoColor=FF2E2E)
-![GLSL](https://img.shields.io/badge/GLSL-0D1117?style=flat-square&logo=opengl&logoColor=FF2E2E)
+<img src="./assets/badges/cpp.svg" height="30" alt="C++" />
+<img src="./assets/badges/csharp.svg" height="30" alt="C#" />
+<img src="./assets/badges/delphi.svg" height="30" alt="Delphi" />
+<img src="./assets/badges/python.svg" height="30" alt="Python" />
+<img src="./assets/badges/typescript.svg" height="30" alt="TypeScript" />
+<img src="./assets/badges/glsl.svg" height="30" alt="GLSL" />
 
-![SQL Server](https://img.shields.io/badge/SQL%20Server-0D1117?style=flat-square&logo=microsoftsqlserver&logoColor=FF2E2E)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0D1117?style=flat-square&logo=postgresql&logoColor=FF2E2E)
-![Oracle](https://img.shields.io/badge/Oracle-0D1117?style=flat-square&logo=oracle&logoColor=FF2E2E)
-![Docker](https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=FF2E2E)
-![Linux](https://img.shields.io/badge/Linux-0D1117?style=flat-square&logo=linux&logoColor=FF2E2E)
-![Hyprland](https://img.shields.io/badge/Hyprland-0D1117?style=flat-square&logo=wayland&logoColor=FF2E2E)
-![VSCode](https://img.shields.io/badge/VSCode-0D1117?style=flat-square&logo=visualstudiocode&logoColor=FF2E2E)
-![Ghidra](https://img.shields.io/badge/Ghidra-0D1117?style=flat-square&logo=probot&logoColor=FF2E2E)
+<img src="./assets/badges/sqlserver.svg" height="30" alt="SQL Server" />
+<img src="./assets/badges/postgresql.svg" height="30" alt="PostgreSQL" />
+<img src="./assets/badges/oracle.svg" height="30" alt="Oracle" />
+<img src="./assets/badges/docker.svg" height="30" alt="Docker" />
+<img src="./assets/badges/linux.svg" height="30" alt="Linux" />
+<img src="./assets/badges/hyprland.svg" height="30" alt="Hyprland" />
+<img src="./assets/badges/vscode.svg" height="30" alt="VSCode" />
+<img src="./assets/badges/ghidra.svg" height="30" alt="Ghidra" />
 
 </div>
 
----
+## <img src="./assets/icons/pin.svg" width="30" height="30" align="absmiddle" alt="" /> In the workshop right now
 
-## 📌 In the workshop right now
+| Project | What it is |
+| :-- | :-- |
+| <img src="./assets/icons/styles.svg" width="36" height="36" align="absmiddle" alt="" /> [`styles`](https://github.com/DCaioP/styles) | My visual setup — VSCode, Waybar liquid glass, GLSL and friends |
+| <img src="./assets/icons/branding.svg" width="36" height="36" align="absmiddle" alt="" /> [`BrainX-Group/branding`](https://github.com/BrainX-Group/branding) | The project's visual identity: logo, palette, typography |
+| <img src="./assets/icons/spacefetch.svg" width="36" height="36" align="absmiddle" alt="" /> [`spacefetch`](https://github.com/DCaioP/spacefetch) | Animated truecolor celestial body beside your fastfetch, in Bun |
+| <img src="./assets/icons/reveng.svg" width="36" height="36" align="absmiddle" alt="" /> `reveng-*` | Reverse engineering legacy systems — if it can be opened, I open it |
 
-| Project                                                               | What it is                                                           |
-| :-------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| [`styles`](https://github.com/DCaioP/styles)                          | My visual setup — VSCode, Waybar liquid glass, GLSL and friends      |
-| [`BrainX-Group/branding`](https://github.com/BrainX-Group/branding)   | The project's visual identity: logo, palette, typography             |
-| [`spacefetch`](https://github.com/DCaioP/spacefetch)                  | Animated truecolor celestial body beside your fastfetch, in Bun      |
-| `reveng-*`                                                            | Reverse engineering legacy systems — if it can be opened, I open it   |
-
----
+<br/>
 
 <div align="center">
 
-<img src="https://komarev.com/ghpvc/?username=DCaioP&style=for-the-badge&color=FF2E2E&label=VISITORS" alt="views" />
+<img src="https://komarev.com/ghpvc/?username=DCaioP&style=for-the-badge&color=FF2E2E&label=VISITORS" alt="Profile views" />
 
-<br/><br/>
-
-**_"Go beyond your limits. Plus Ultra!"_**
+<img src="./assets/footer.svg" width="720" alt="Go beyond your limits. Plus Ultra!" />
 
 </div>
