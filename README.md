@@ -75,8 +75,6 @@ If the system doesn't expose it, I crack it open. If there's no interface, I wri
 
 <div align="center">
 
-<img src="https://komarev.com/ghpvc/?username=DCaioP&style=for-the-badge&color=FF2E2E&label=VISITORS" alt="Profile views" />
-
 <img src="./assets/footer.svg" width="720" alt="Go beyond your limits. Plus Ultra!" />
 
 </div>

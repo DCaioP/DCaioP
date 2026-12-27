@@ -1,6 +1,6 @@
 # How the profile is built
 
-Everything on the page is drawn here, except the snake ([Platane/snk](https://github.com/Platane/snk)) and the visitor counter ([komarev](https://komarev.com)).
+Everything on the page is drawn here, except the snake ([Platane/snk](https://github.com/Platane/snk)).
 
 | To change | Edit | Run |
 | :-- | :-- | :-- |
