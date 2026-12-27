@@ -11,7 +11,7 @@ from pathlib import Path
 
 from icons import ICONS, bolt, crown
 from kit import svg
-from panels import FOCUS, FOOTER, HEADER, LINES, PAGE, badge, footer, header, notebook_page
+from panels import FOCUS, FOOTER, HEADER, LINES, PAGE, PAPERS, badge, footer, header, notebook_page
 
 ASSETS = Path(__file__).parent.parent / "assets"
 
@@ -52,6 +52,12 @@ def badges():
         yield f"badges/{name}.svg", svg(*badge(label, mark, i))
 
 
+def notebook():
+    label = "name: Caio Pontes, alias: DCaioP, focus: " + ", ".join(FOCUS)
+    for theme in PAPERS:
+        yield f"notebook{'' if theme == 'light' else '-' + theme}.svg", svg(*PAGE, lambda: notebook_page(theme), label)
+
+
 def one(name, size, draw, label):
     return lambda: iter([(f"{name}.svg", svg(*size, draw, label))])
 
@@ -60,7 +66,7 @@ GROUPS = {
     "icons": icons,
     "badges": badges,
     "header": one("header", HEADER, lambda: header(crown, bolt), ". ".join(LINES)),
-    "notebook": one("notebook", PAGE, notebook_page, "name: Caio Pontes, alias: DCaioP, focus: " + ", ".join(FOCUS)),
+    "notebook": notebook,
     "footer": one("footer", FOOTER, lambda: footer(bolt), "Go beyond your limits. Plus Ultra!"),
 }
 

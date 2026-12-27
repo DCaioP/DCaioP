@@ -21,7 +21,10 @@
 ## <img src="./assets/icons/notebook.svg" width="30" height="30" align="absmiddle" alt="" /> Notebook
 
 <p align="center">
-  <img src="./assets/notebook.svg" width="98%" alt="A notebook page being written. name: Caio Pontes. alias: DCaioP. focus: ERP integration, reverse engineering, automation, internal tools." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/notebook-dark.svg">
+  <img src="./assets/notebook.svg" width="620" alt="A notebook page being written. name: Caio Pontes. alias: DCaioP. focus: ERP integration, reverse engineering, automation, internal tools." />
+</picture>
 </p>
 
 Every day I work with **legacy Delphi**, **massive databases** and **things nobody ever documented** - and come out the other side with a script, an API or a report that solves real problems.

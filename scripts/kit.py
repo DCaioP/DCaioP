@@ -14,7 +14,7 @@ from pathlib import Path
 DATA = Path(__file__).parent / "data"
 GLYPHS = json.loads((DATA / "glyphs.json").read_text())
 
-BG, PANEL, LINE, RULE = "#0D1117", "#0F141B", "#30363D", "#1E2630"
+BG, LINE = "#0D1117", "#30363D"
 TEXT, MUTED = "#E6EDF3", "#8B949E"
 RED, RED_DARK, RED_LIGHT = "#FF2E2E", "#B01217", "#FF6B6B"
 ORANGE, GOLD, CREAM = "#FF7A1A", "#FFC83D", "#FFF1C2"
