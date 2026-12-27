@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Render a commit-rhythm SVG from the GitHub contributions calendar.
+"""Render the commit rhythm SVG from the GitHub contributions calendar.
 
 Usage: GITHUB_TOKEN=... activity_graph.py <user> <out.svg> [days]
+       activity_graph.py --sample <out.svg> [days]        fake calendar, to work on the drawing
+
+The flame burns on the hottest day of the window, and next to the current streak while there is one.
 """
 import json
 import os
+import random
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
+
+from kit import BG, LINE, MUTED, RED, RED_LIGHT, TEXT, anim, fade, flame, n, path, squircle, svg, text, uid, width
 
 QUERY = """
 query($login: String!) {
@@ -21,9 +27,9 @@ query($login: String!) {
 }
 """
 
-W, H = 900, 300
-PAD_L, PAD_R, PAD_T, PAD_B = 48, 24, 56, 44
-BG, GRID, TEXT, MUTED, RED, RED_LIGHT = "#0D1117", "#21262D", "#C9D1D9", "#8B949E", "#FF2E2E", "#FF6B6B"
+W, H = 900, 320
+PAD_L, PAD_R, PAD_T, PAD_B = 56, 32, 92, 46
+GRID = "#21262D"
 
 
 def fetch(user, token):
@@ -40,7 +46,26 @@ def fetch(user, token):
     return [(d["date"], d["contributionCount"]) for w in weeks for d in w["contributionDays"]]
 
 
-def render(days):
+def sample():
+    rnd, today = random.Random(13), date.today()
+    return [((today - timedelta(days=i)).isoformat(), max(0, round(rnd.gauss(6, 6))) if i > 9 else rnd.randint(2, 14))
+            for i in range(180, -1, -1)]
+
+
+def streak(days):
+    """Days in a row up to today. An empty today does not break it: the day is not over."""
+    counts = [c for _, c in days]
+    if counts and counts[-1] == 0:
+        counts.pop()
+    run = 0
+    for c in reversed(counts):
+        if c == 0:
+            break
+        run += 1
+    return run
+
+
+def draw(days, run):
     counts = [c for _, c in days]
     peak = max(max(counts), 1)
     # round the y axis up to a tidy step
@@ -48,54 +73,67 @@ def render(days):
     top = step * 4
 
     pw, ph = W - PAD_L - PAD_R, H - PAD_T - PAD_B
+    floor = PAD_T + ph
     x = lambda i: PAD_L + pw * i / (len(days) - 1)
     y = lambda v: PAD_T + ph * (1 - v / top)
-
     pts = [(x(i), y(c)) for i, c in enumerate(counts)]
-    line = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
-    area = f"{PAD_L},{PAD_T + ph} {line} {PAD_L + pw},{PAD_T + ph}"
+    line = "M" + "L".join(f"{n(px, 1)} {n(py, 1)}" for px, py in pts)
 
+    # the line is drawn once per cycle and then held
+    dur, start, end = 16, 0.3, 2.9
+    fill, clip = uid("fill"), uid("reveal")
+    card = squircle(1, 1, W - 2, H - 2, 30, 0.9)
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'font-family="Segoe UI, Ubuntu, sans-serif">',
-        '<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{RED}" stop-opacity="0.45"/>'
-        f'<stop offset="1" stop-color="{RED}" stop-opacity="0"/></linearGradient></defs>',
-        f'<rect width="{W}" height="{H}" rx="8" fill="{BG}"/>',
-        f'<text x="{PAD_L}" y="32" fill="{RED}" font-size="18" font-weight="700">Commit rhythm</text>',
-        f'<text x="{W - PAD_R}" y="32" fill="{MUTED}" font-size="13" text-anchor="end">'
-        f"{sum(counts)} contributions · last {len(days)} days</text>",
+        f'<linearGradient id="{fill}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{RED}" stop-opacity=".45"/>'
+        f'<stop offset="1" stop-color="{RED}" stop-opacity="0"/></linearGradient>',
+        path(card, fill=BG, stroke=LINE, stroke_width=2),
+        text("Commit rhythm", 30, 46, 20, fill=RED),
+        text(f"{sum(counts)} contributions, last {len(days)} days", 30, 68, 12.5, "medium", fill=MUTED),
     ]
 
-    for k in range(5):
-        v = step * k
-        gy = y(v)
-        out.append(f'<line x1="{PAD_L}" y1="{gy:.1f}" x2="{PAD_L + pw}" y2="{gy:.1f}" stroke="{GRID}"/>')
-        out.append(f'<text x="{PAD_L - 10}" y="{gy + 4:.1f}" fill="{MUTED}" font-size="11" text-anchor="end">{v}</text>')
+    if run:
+        label = f"{run} day streak"
+        out.append(text(label, W - 32, 52, 20, "bold", "end", fill=TEXT))
+        out.append(f'<g transform="translate({n(W - 32 - width(label, 20) - 50)} 14) scale(.64)">{flame()}</g>')
 
+    for k in range(5):
+        gy = y(step * k)
+        out.append(path(f"M{PAD_L} {n(gy)}H{PAD_L + pw}", stroke=GRID))
+        out.append(text(str(step * k), PAD_L - 12, gy + 4, 11.5, "medium", "end", fill=MUTED))
     for i in range(0, len(days), 7):
         d = date.fromisoformat(days[i][0])
-        out.append(
-            f'<text x="{x(i):.1f}" y="{H - 18}" fill="{MUTED}" font-size="11" text-anchor="middle">'
-            f"{d.strftime('%b %d')}</text>"
-        )
+        out.append(text(d.strftime("%b %d"), x(i), H - 20, 11.5, "medium", "middle", fill=MUTED))
 
-    out.append(f'<polygon points="{area}" fill="url(#fill)"/>')
-    out.append(f'<polyline points="{line}" fill="none" stroke="{RED}" stroke-width="2.5" stroke-linejoin="round"/>')
-    for (px, py), (d, c) in zip(pts, days):
-        out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{RED_LIGHT}"><title>{d}: {c}</title></circle>')
+    reveal = anim("width", [(0, 0), (start, 0, "lin"), (end, pw + 12), (dur - 0.5, pw + 12, "lin"), (dur, 0)], dur)
+    dots = "".join(f'<circle cx="{n(px, 1)}" cy="{n(py, 1)}" r="3" fill="{RED_LIGHT}"/>' for px, py in pts)
+    out.append(f'<clipPath id="{clip}"><rect x="{PAD_L - 6}" y="0" width="{pw + 12}" height="{H}">{reveal}</rect></clipPath>')
+    out.append(f'<g clip-path="url(#{clip})">' + path(f"{line}L{PAD_L + pw} {floor}L{PAD_L} {floor}Z", fill=f"url(#{fill})")
+               + path(line, fill="none", stroke=RED, stroke_width=2.5, stroke_linejoin="round") + dots + "</g>")
 
-    out.append("</svg>")
-    return "\n".join(out)
+    if max(counts):
+        # most recent day when several tie
+        hot = len(counts) - 1 - counts[::-1].index(peak)
+        px, py = pts[hot]
+        born = start + (end - start) * 0.62
+        fire = f'<g transform="translate({n(px - 14.7)} {n(py - 31)}) scale(.46)">{flame()}</g>'
+        out.append(fade(fire, [(0, 0), (born, 0, "lin"), (born + 0.4, 1), (dur - 0.5, 1, "lin"), (dur, 0)], dur))
+    return "".join(out)
+
+
+def render(calendar, window=60):
+    days, run = calendar[-window:], streak(calendar)
+    label = f"Commit rhythm: {sum(c for _, c in days)} contributions in the last {len(days)} days, current streak of {run} days"
+    return svg(W, H, lambda: draw(days, run), label)
 
 
 def main():
-    user, path = sys.argv[1], sys.argv[2]
-    n = int(sys.argv[3]) if len(sys.argv) > 3 else 60
-    days = [d for d in fetch(user, os.environ["GITHUB_TOKEN"]) if d[0] <= date.today().isoformat()][-n:]
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w") as f:
-        f.write(render(days))
+    user, out = sys.argv[1], sys.argv[2]
+    window = int(sys.argv[3]) if len(sys.argv) > 3 else 60
+    calendar = sample() if user == "--sample" else fetch(user, os.environ["GITHUB_TOKEN"])
+    calendar = [d for d in calendar if d[0] <= date.today().isoformat()]
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w") as f:
+        f.write(render(calendar, window))
 
 
 if __name__ == "__main__":
